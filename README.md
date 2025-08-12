@@ -2,11 +2,15 @@
 
 ## James Chard N01685334 
 
+![alt text](image.png)
+
 ### Pages
 
 1. Homepage - simple landing page with buttons linking to the API Data pgae and the Search page. 
 2. API Data - loads 6 random pokemon from the [Pokemon API](https://pokeapi.co/docs/v2) and displays basic info.
 3. A search form to search for individual pokemon via Pokemon API. 
+
+![alt text](image-1.png)
 
 ### Architecture
 
