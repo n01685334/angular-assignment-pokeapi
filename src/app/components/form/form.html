@@ -1,0 +1,85 @@
+<div class="form-container">
+  <h2>Search Pokemon</h2>
+
+  <form [formGroup]="searchForm" (ngSubmit)="onSubmit()" class="search-form">
+    <div class="form-group">
+      <label for="pokemonName">Pokemon Name or ID:</label>
+      <input id="pokemonName" type="text" formControlName="pokemonName" placeholder="e.g., pikachu or 25"
+        class="form-control">
+      @if (searchForm.get('pokemonName')?.invalid && searchForm.get('pokemonName')?.touched) {
+      <div class="error-message">
+        Pokemon name or ID is required
+      </div>
+      }
+    </div>
+
+    <div class="form-group">
+      <label>
+        <input type="checkbox" formControlName="showShiny">
+        Show Shiny Version
+      </label>
+    </div>
+
+    <div class="form-group">
+      <label>
+        <input type="checkbox" formControlName="includeEvolution">
+        Include Evolution Chain
+      </label>
+    </div>
+
+    <button type="submit" [disabled]="searchForm.invalid || loading" class="submit-btn">
+      {{ loading ? 'Searching...' : 'Search Pokemon' }}
+    </button>
+  </form>
+
+  @if (error) {
+  <div class="error">
+    {{ error }}
+  </div>
+  }
+
+  @if (searchResult) {
+  <div class="result-container">
+    <h3>Search Result:</h3>
+    <div class="pokemon-result">
+      <img [src]="currentSprite" [alt]="searchResult.name">
+      <div class="pokemon-info">
+        <h4>{{ searchResult.name | titlecase }}</h4>
+        <p><strong>ID:</strong> {{ searchResult.id }}</p>
+        <p><strong>Height:</strong> {{ searchResult.height / 10 }}m</p>
+        <p><strong>Weight:</strong> {{ searchResult.weight / 10 }}kg</p>
+        <div class="types">
+          @for (type of searchResult.types; track type.type.name) {
+          <span class="type-badge">
+            {{ type.type.name }}
+          </span>
+          }
+        </div>
+      </div>
+    </div>
+
+    @if (evolutionChain) {
+    <div class="evolution-container">
+      <h4>Evolution Chain:</h4>
+      <div class="evolution-chain">
+        <div class="evolution-stage">
+          <span class="pokemon-name">{{ evolutionChain.chain.species.name | titlecase }}</span>
+        </div>
+        @for (evolution1 of evolutionChain.chain.evolves_to; track evolution1.species.name) {
+        <div class="evolution-arrow">→</div>
+        <div class="evolution-stage">
+          <span class="pokemon-name">{{ evolution1.species.name | titlecase }}</span>
+        </div>
+        @for (evolution2 of evolution1.evolves_to; track evolution2.species.name) {
+        <div class="evolution-arrow">→</div>
+        <div class="evolution-stage">
+          <span class="pokemon-name">{{ evolution2.species.name | titlecase }}</span>
+        </div>
+        }
+        }
+      </div>
+    </div>
+    }
+  </div>
+  }
+</div>

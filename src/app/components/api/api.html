@@ -1,0 +1,33 @@
+<div class="api-data-container">
+  <h2>Random Pokemon Data</h2>
+  <button (click)="loadRandomPokemon()" class="refresh-btn" [disabled]="loading">
+    {{ loading ? 'Loading...' : 'Load New Pokemon' }}
+  </button>
+
+  @if (error) {
+  <div class="error">
+    {{ error }}
+  </div>
+  }
+
+  @if (pokemon.length > 0) {
+  <div class="pokemon-grid">
+    @for (p of pokemon; track p.id) {
+    <div class="pokemon-card">
+      <img [src]="p.sprites.front_default" [alt]="p.name">
+      <h3>{{ p.name | titlecase }}</h3>
+      <p><strong>ID:</strong> {{ p.id }}</p>
+      <p><strong>Height:</strong> {{ p.height / 10 }}m</p>
+      <p><strong>Weight:</strong> {{ p.weight / 10 }}kg</p>
+      <div class="types">
+        @for (type of p.types; track type.type.name) {
+        <span class="type-badge">
+          {{ type.type.name }}
+        </span>
+        }
+      </div>
+    </div>
+    }
+  </div>
+  }
+</div>
