@@ -2,6 +2,11 @@
 
 ## James Chard N01685334 
 
+## Deployment (password protected):
+
+URL: https://n01685534-angular-assignment.netlify.app/
+Password: n01685334
+
 ![alt text](image.png)
 
 ### Pages
